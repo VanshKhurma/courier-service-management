@@ -1,0 +1,4 @@
+import mongoose from 'mongoose';
+const courierSchema=new mongoose.Schema({trackingNumber:{type:String,unique:true,index:true},customer:{type:mongoose.Schema.Types.ObjectId,ref:'Customer',required:true},senderName:String,receiverName:{type:String,required:true},receiverPhone:String,pickupAddress:String,deliveryAddress:{type:String,required:true},weight:{type:Number,required:true,min:0.01},price:{type:Number,required:true,min:0},status:{type:String,enum:['Booked','In Transit','Out for Delivery','Delivered','Returned','Cancelled'],default:'Booked'},paymentStatus:{type:String,enum:['Unpaid','Partial','Paid'],default:'Unpaid'},notes:String,bookedAt:{type:Date,default:Date.now},deliveredAt:Date},{timestamps:true});
+courierSchema.pre('validate',function(next){if(!this.trackingNumber)this.trackingNumber='CR'+Date.now().toString().slice(-8)+Math.floor(100+Math.random()*900);next();});
+export default mongoose.model('Courier',courierSchema);
